@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.69](https://github.com/dachrisch/platzler-heid/compare/v1.6.68...v1.6.69) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency nodemailer to v10.6.3 ([#158](https://github.com/dachrisch/platzler-heid/issues/158)) ([44e4f13](https://github.com/dachrisch/platzler-heid/commit/44e4f132931d22ff008ff2d25393f314080cc858))
+
 ## [1.6.68](https://github.com/dachrisch/platzler-heid/compare/v1.6.67...v1.6.68) (2026-11-30)
 
 
