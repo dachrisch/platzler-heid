@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.70](https://github.com/dachrisch/platzler-heid/compare/v1.6.69...v1.6.70) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency nodemailer to v10.6.4 ([#160](https://github.com/dachrisch/platzler-heid/issues/160)) ([45b084d](https://github.com/dachrisch/platzler-heid/commit/45b084d597185a6e1cf30e6ea8cfb80db2a33fc7))
+* **deps:** update dependency oxlint to v1.97.0 ([#162](https://github.com/dachrisch/platzler-heid/issues/162)) ([473243e](https://github.com/dachrisch/platzler-heid/commit/473243ea981dfb66f886fcd1b4d2ec16b3458e4f))
+
 ## [1.6.69](https://github.com/dachrisch/platzler-heid/compare/v1.6.68...v1.6.69) (2026-12-02)
 
 
