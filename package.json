@@ -1,6 +1,6 @@
 {
   "name": "festzelt-availability",
-  "version": "1.6.72",
+  "version": "1.6.73",
   "description": "Aggregates and displays table reservation availability from Festzelt OS Oktoberfest portals (Ochsenbraterei and other tents).",
   "type": "module",
   "main": "src/server.ts",

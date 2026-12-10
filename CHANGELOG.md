@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.73](https://github.com/dachrisch/platzler-heid/compare/v1.6.72...v1.6.73) (2026-12-10)
+
+
+### Bug Fixes
+
+* **security:** resolve open CodeQL/Dependabot alerts ([#167](https://github.com/dachrisch/platzler-heid/issues/167)) ([e7a6fc8](https://github.com/dachrisch/platzler-heid/commit/e7a6fc8ceb048c3b079e6593d30d6a7bc3394e53))
+
 ## [1.6.72](https://github.com/dachrisch/platzler-heid/compare/v1.6.71...v1.6.72) (2026-12-09)
 
 
