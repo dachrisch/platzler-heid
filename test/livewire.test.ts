@@ -7,6 +7,12 @@ describe("decodeEntities", () => {
       "\"a\" & <x> 'q'",
     );
   });
+
+  it("decodes in a single pass so escaped entities are not double-unescaped", () => {
+    expect(decodeEntities("&amp;lt;")).toBe("&lt;");
+    expect(decodeEntities("&amp;amp;")).toBe("&amp;");
+    expect(decodeEntities("&amp;quot;")).toBe("&quot;");
+  });
 });
 
 describe("findSnapshotAttr", () => {
@@ -58,5 +64,15 @@ describe("parseSelectOptions", () => {
       "</select>",
     ].join("\n");
     expect(parseSelectOptions(inner, "x")).toEqual([{ value: "1", label: "Innenraum" }]);
+  });
+
+  it("strips nested markup so no tag fragment survives", () => {
+    const nested = [
+      '<select id="x">',
+      '<option value="1"><scr<script>ipt>alert(1)</script></option>',
+      "</select>",
+    ].join("");
+    const [option] = parseSelectOptions(nested, "x");
+    expect(option.label).not.toContain("<");
   });
 });

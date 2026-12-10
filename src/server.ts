@@ -164,6 +164,21 @@ function normalizeFilter(raw: unknown): SubscriptionFilter {
   };
 }
 
+/**
+ * Validates an email address without backtracking-prone regexes, so untrusted
+ * input cannot trigger polynomial ReDoS.
+ */
+function isValidEmail(email: string): boolean {
+  if (/\s/.test(email)) return false;
+  const parts = email.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || !domain) return false;
+  const labels = domain.split(".");
+  // Require a dotted domain (e.g. "example.com") with no empty labels.
+  return labels.length >= 2 && labels.every((label) => label.length > 0);
+}
+
 function notifySubscribers(prev: AvailabilitySnapshot, cur: AvailabilitySnapshot): void {
   const prevOptions = flatten(prev);
   const curOptions = flatten(cur);
@@ -215,7 +230,7 @@ async function start(): Promise<void> {
 
   app.post("/api/subscribe", (req, res) => {
     const email = String(req.body?.email ?? "").trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    if (!isValidEmail(email)) {
       res.status(400).json({ error: "invalid email" });
       return;
     }
@@ -232,7 +247,7 @@ async function start(): Promise<void> {
       token: sub.token,
     });
     emailSender.send(sub.email, subject, text, html).catch((err) => {
-      console.error(`Failed to send confirmation email to ${sub.email}:`, err);
+      console.error("Failed to send confirmation email:", sub.email, err);
     });
     res.json({ id: sub.id, status: "pending" });
   });
