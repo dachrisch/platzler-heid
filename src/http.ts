@@ -36,8 +36,30 @@ export class CurlError extends Error {
   }
 }
 
+const CHALLENGE_HOST = "challenges.cloudflare.com";
+const URL_PATTERN = /(?:https?:)?\/\/[^\s"'<>\\]+/gi;
+
+/**
+ * True when the page references the Cloudflare challenge/turnstile host.
+ *
+ * Substring matching on the raw body would also match an attacker-controlled
+ * URL such as `https://example.com/?next=challenges.cloudflare.com`, so URLs
+ * are parsed and only their hostname is compared.
+ */
+function referencesChallengeHost(body: string): boolean {
+  for (const match of body.matchAll(URL_PATTERN)) {
+    const raw = match[0].startsWith("//") ? `https:${match[0]}` : match[0];
+    try {
+      if (new URL(raw).hostname.toLowerCase() === CHALLENGE_HOST) return true;
+    } catch {
+      // not a parseable URL; ignore it
+    }
+  }
+  return false;
+}
+
 export function isChallenge(body: string): boolean {
-  return body.includes("Just a moment") || body.includes("challenges.cloudflare.com");
+  return body.includes("Just a moment") || referencesChallengeHost(body);
 }
 
 function execCurl(args: string[], timeoutMs: number): Promise<{ code: number; stdout: string }> {

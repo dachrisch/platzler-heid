@@ -1,14 +1,26 @@
 import { curlRequest, isChallenge, type HttpResponse } from "./http.js";
 import type { PortalConfig, SelectOption } from "./types.js";
 
-/** Decodes HTML entity escaping found inside the wire:snapshot attribute. */
+const HTML_ENTITIES: Record<string, string> = {
+  quot: '"',
+  amp: "&",
+  "#039": "'",
+  "#39": "'",
+  lt: "<",
+  gt: ">",
+};
+
+/**
+ * Decodes HTML entity escaping found inside the wire:snapshot attribute.
+ *
+ * Decoding happens in a single pass: replacing entities one after another would
+ * re-decode text that was only escaped once (e.g. `&amp;lt;` must stay `&lt;`,
+ * not become `<`).
+ */
 export function decodeEntities(s: string): string {
-  return s
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&")
-    .replace(/&#0?39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+  return s.replace(/&(quot|amp|lt|gt|#0?39);/g, (match, name: string) =>
+    name in HTML_ENTITIES ? HTML_ENTITIES[name] : match,
+  );
 }
 
 export interface InitialPageState {
@@ -235,10 +247,35 @@ export function parseSelectOptions(html: string, selectId: string): SelectOption
   const optionRe = /<option\s+value="([^"]*)"[^>]*>([^]*?)<\/option>/g;
   let om: RegExpExecArray | null;
   while ((om = optionRe.exec(m[1]))) {
-    const label = om[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const label = stripTags(om[2]).replace(/\s+/g, " ").trim();
     options.push({ value: om[1], label });
   }
   return options;
+}
+
+/**
+ * Removes markup from `html` in a single left-to-right pass.
+ *
+ * A regex like `/<[^>]+>/g` is not a complete sanitizer: nested input such as
+ * `<scr<script>ipt>` can leave a fragment behind after one replacement. Here
+ * every `<` starts a tag that is dropped up to its closing `>`, and an
+ * unterminated tag is dropped to the end, so the result never contains markup.
+ */
+function stripTags(html: string): string {
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    const open = html.indexOf("<", i);
+    if (open === -1) {
+      out += html.slice(i);
+      break;
+    }
+    out += html.slice(i, open);
+    const close = html.indexOf(">", open + 1);
+    if (close === -1) break;
+    i = close + 1;
+  }
+  return out;
 }
 
 function escapeRegExp(s: string): string {
