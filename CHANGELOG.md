@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.74](https://github.com/dachrisch/platzler-heid/compare/v1.6.73...v1.6.74) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/node to v26.6.12 ([#169](https://github.com/dachrisch/platzler-heid/issues/169)) ([ccb03a0](https://github.com/dachrisch/platzler-heid/commit/ccb03a05ca96a0803ec670108bd88c26070e422a))
+
 ## [1.6.73](https://github.com/dachrisch/platzler-heid/compare/v1.6.72...v1.6.73) (2026-12-10)
 
 
