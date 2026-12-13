@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.75](https://github.com/dachrisch/platzler-heid/compare/v1.6.74...v1.6.75) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tsx to v4.23.16 ([#171](https://github.com/dachrisch/platzler-heid/issues/171)) ([3cd8f52](https://github.com/dachrisch/platzler-heid/commit/3cd8f529bb468c389c10008aaae4746652e9aff3))
+
 ## [1.6.74](https://github.com/dachrisch/platzler-heid/compare/v1.6.73...v1.6.74) (2026-12-11)
 
 
