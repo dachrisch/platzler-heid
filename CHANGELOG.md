@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.77](https://github.com/dachrisch/platzler-heid/compare/v1.6.76...v1.6.77) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency oxlint to v1.98.0 ([#175](https://github.com/dachrisch/platzler-heid/issues/175)) ([96013bb](https://github.com/dachrisch/platzler-heid/commit/96013bbf8000843ae831c92fdcfbeda1051a2f1d))
+
 ## [1.6.76](https://github.com/dachrisch/platzler-heid/compare/v1.6.75...v1.6.76) (2026-12-13)
 
 
