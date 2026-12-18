@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.78](https://github.com/dachrisch/platzler-heid/compare/v1.6.77...v1.6.78) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency typescript to v7.1.2 ([#177](https://github.com/dachrisch/platzler-heid/issues/177)) ([9a06ea8](https://github.com/dachrisch/platzler-heid/commit/9a06ea83484d994b549e1c81c7257c04850e819a))
+
 ## [1.6.77](https://github.com/dachrisch/platzler-heid/compare/v1.6.76...v1.6.77) (2026-12-14)
 
 
