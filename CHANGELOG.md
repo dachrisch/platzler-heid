@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.89](https://github.com/dachrisch/platzler-heid/compare/v1.6.88...v1.6.89) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tsx to v4.23.18 ([#199](https://github.com/dachrisch/platzler-heid/issues/199)) ([0379f86](https://github.com/dachrisch/platzler-heid/commit/0379f86672d080655c786c9e1d5722ad14b3f832))
+
 ## [1.6.88](https://github.com/dachrisch/platzler-heid/compare/v1.6.87...v1.6.88) (2026-12-28)
 
 
